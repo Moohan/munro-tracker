@@ -1,6 +1,6 @@
 # MunroStream
 
-MunroStream is a local-first MVP for Scottish hill bagging. It syncs Strava activities, processes summit matches asynchronously with Celery and Redis, stores Munro data in PostGIS, and presents bagging progress on a React + Leaflet dashboard.
+MunroStream is a local-first MVP for Scottish hill bagging. Summit matches are estimates based on the route and elevation Strava provides; they are not navigation advice or proof of a summit visit. It syncs Strava activities, processes summit matches asynchronously with Celery and Redis, stores Munro data in PostGIS, and presents bagging progress on a React + Leaflet dashboard.
 
 ## What is implemented
 
@@ -15,6 +15,8 @@ MunroStream is a local-first MVP for Scottish hill bagging. It syncs Strava acti
 - Leaflet frontend with real OS Maps support when configured, and OpenTopoMap/OpenStreetMap fallbacks when not
 
 ## Quick start
+
+This is a local development stack, not a hardened deployment. Leave Strava and optional map keys unset to explore the app without connecting an account. The first seed may download public hill data.
 
 1. Copy `.env.example` to `.env`.
 2. Start the stack:
@@ -86,4 +88,8 @@ python3 backend/scripts/seed_munros.py
 
 ## Known local setup note
 
-The schema is still bootstrapped from `infra/db/init/001_init.sql`. If you already have an older local Postgres volume, recreate it after pulling schema changes so the new Strava activity and webhook tables are created cleanly.
+The schema is still bootstrapped from `infra/db/init/001_init.sql`. If you already have an older local Postgres volume, back it up before recreating it. A volume reset deletes local data, including activity history and settings; only recreate a disposable volume if you do not need its contents.
+
+## Licence and data sources
+
+The original application code is [MIT licensed](LICENSE). The [Database of British and Irish Hills](https://www.hills-database.co.uk/) supplies the summit data. Hill data, activity data and map tiles are not covered by this repository’s code licence; check the provider terms before redistributing them.
